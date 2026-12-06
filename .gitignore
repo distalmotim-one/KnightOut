@@ -1,0 +1,67 @@
+# --- Secrets & signing (NEVER commit) ---
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+android/key.properties
+**/key.properties
+.env
+.env.*
+*.env
+google-services.json
+GoogleService-Info.plist
+# Play Console / service-account JSON keys
+play-store*.json
+play-console*.json
+*service-account*.json
+*service_account*.json
+*-credentials.json
+fastlane/*.json
+api-*.json
+
+# --- Misc ---
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# --- IDE ---
+*.iml
+*.ipr
+*.iws
+.idea/
+# .vscode/ is intentionally tracked-optional
+
+# --- Flutter / Dart ---
+**/doc/api/
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+app.*.symbols
+app.*.map.json
+.widget_preview/
+
+# --- Android ---
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/.gradle
+/android/local.properties
+/android/captures/
+/android/gradle-wrapper.jar
+/android/gradlew
+/android/gradlew.bat
+**/.cxx/
+GeneratedPluginRegistrant.java
