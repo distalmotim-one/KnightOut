@@ -6,12 +6,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+# contents: write lets the main-branch build publish the rolling `dev-latest`
+# pre-release. Pull requests from forks always receive a read-only token, and
+# the publish step is skipped for pull requests anyway.
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ci-android-${{ github.ref }}
-  cancel-in-progress: true
+  # Supersede stale PR runs, but never cancel a main build mid-release.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -36,19 +40,57 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      # Required gates: nothing is built or published unless both pass.
       - name: Analyze
         run: flutter analyze
 
       - name: Test
         run: flutter test
 
+      # Keeps the Android launcher icons in sync with assets/brand/knightout_logo_1024.png,
+      # so replacing the logo (even from the GitHub mobile app) updates the APK icon.
+      - name: Generate launcher icons from brand logo
+        run: dart run tool/generate_launcher_icons.dart
+
       - name: Build debug APK
         run: flutter build apk --debug
 
-      - name: Upload debug APK
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-debug.apk KnightOut-debug.apk
+
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: knightout-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: KnightOut-debug.apk
           if-no-files-found: error
           retention-days: 7
+
+      # One-tap install link (always the newest main build):
+      # https://github.com/distalmotim-one/KnightOut/releases/download/dev-latest/KnightOut-debug.apk
+      - name: Publish rolling dev-latest pre-release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Point the rolling tag at this commit. Tags pushed with GITHUB_TOKEN
+          # never trigger workflows, so this cannot loop.
+          git tag -f dev-latest "$GITHUB_SHA"
+          git push -f origin refs/tags/dev-latest
+
+          {
+            echo "Rolling **debug** build of KnightOut from \`main\` @ \`${GITHUB_SHA::7}\` (CI run #${GITHUB_RUN_NUMBER})."
+            echo
+            echo "One-tap install: https://github.com/${GITHUB_REPOSITORY}/releases/download/dev-latest/KnightOut-debug.apk"
+          } > release-notes.md
+
+          if gh release view dev-latest >/dev/null 2>&1; then
+            gh release upload dev-latest KnightOut-debug.apk --clobber
+            gh release edit dev-latest --prerelease \
+              --title "KnightOut dev-latest (debug)" --notes-file release-notes.md
+          else
+            gh release create dev-latest KnightOut-debug.apk --verify-tag --prerelease \
+              --latest=false --title "KnightOut dev-latest (debug)" --notes-file release-notes.md
+          fi

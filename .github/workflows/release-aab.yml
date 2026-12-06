@@ -32,6 +32,10 @@ jobs:
           flutter analyze
           flutter test
 
+      # Same as CI: launcher icons always match assets/brand/knightout_logo_1024.png.
+      - name: Generate launcher icons from brand logo
+        run: dart run tool/generate_launcher_icons.dart
+
       - name: Create signing files
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

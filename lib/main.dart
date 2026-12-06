@@ -3,5 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  KnightOutApp.configureSystemUi();
   runApp(const KnightOutApp());
 }

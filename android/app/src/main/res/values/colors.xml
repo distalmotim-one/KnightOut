@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Midnight Slate: KnightOut surface token (ChessTheme.surface in Dart). -->
+    <color name="knightout_surface">#101B2C</color>
+    <!-- Adaptive launcher icon background layer. -->
+    <color name="ic_launcher_background">#101B2C</color>
+</resources>

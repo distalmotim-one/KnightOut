@@ -1,0 +1,46 @@
+Kosal chess pieces
+==================
+
+The twelve SVG files in this folder (wK, wQ, wR, wB, wN, wP, bK, bQ, bR,
+bB, bN, bP) are the "kosal" piece set from lila, the software behind
+lichess.org, copied byte-for-byte and unmodified:
+
+  Source:  https://github.com/lichess-org/lila/tree/master/public/piece/kosal
+  Raw:     https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/kosal/<name>.svg
+
+Attribution
+-----------
+"kosal" piece set, from lila (https://github.com/lichess-org/lila).
+Copyright (c) 2012-2026 the lila authors
+(https://github.com/lichess-org/lila/graphs/contributors).
+
+License
+-------
+lila's COPYING.md lists no separate author or license for public/piece/kosal,
+so these files fall under the project's default terms:
+
+  "Any file in this project that does not state otherwise and is not listed
+   as an exception below is part of lila and copyright (c) 2012-2026 the lila
+   authors. Lila is free software; you can redistribute and/or modify it
+   under the terms of the GNU Affero General Public License as published by
+   the Free Software Foundation; either version 3 of the License, or (at your
+   option) any later version."
+
+  License: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)
+  Full text: https://www.gnu.org/licenses/agpl-3.0.txt
+  lila COPYING.md: https://github.com/lichess-org/lila/blob/master/COPYING.md
+
+These files are distributed WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Affero General Public License for more details.
+
+Note: "kosal" is a different set from "totoy" (by Kosal Sen, CC BY 4.0),
+which lila lists separately.
+
+How KnightOut uses them
+-----------------------
+The SVG files are shipped unchanged. Because the vector parser used by the
+app ignores CSS <style> rules, the app copies each class rule (for example
+.st1{fill:#fff}) onto the matching element as an inline style attribute when
+it loads a piece, in memory only (lib/board/kosal_pieces.dart). The shapes
+and colours drawn are the original ones; no tint or colour filter is applied.
